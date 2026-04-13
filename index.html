@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Handover Package — Visual Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --slate:   #F3F3F2; /* Soft gray */
+      --slate2:  #FFFFFF; /* Pure white */
+      --blue:    #0070D2; /* SF Brand Blue */
+      --blue-lt: #EBF7FF;
+      --accent:  #0070D2;
+      --gold:    #FFB547;
+      --white:   #ffffff;
+      --text:    #0F172A; /* Slate-900 */
+      --muted:   #64748B; /* Slate-500 */
+      --dark-slate: #0F1923;
+      --card-bg: #FFFFFF;
+      --border:  #DDDBDA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--slate);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Sora', sans-serif; }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+    }
+
+    section, nav, footer { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    .nav-blur {
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* SF header shadow */
+    }
+
+    /* ── HERO CAROUSEL ── */
+    .hero-track { display: flex; transition: transform 0.7s cubic-bezier(.77,0,.18,1); }
+    .hero-slide { min-width: 100%; position: relative; }
+
+    .slide-img-box {
+      width: 100%; height: 640px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: var(--muted);
+      font-family: 'Sora', sans-serif;
+      font-size: 0.85rem; letter-spacing: 0.04em;
+      overflow: hidden; position: relative;
+      border-radius: 6px;
+    }
+    .slide-img-box img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #ffffff;
+    }
+    .slide-img-box .placeholder-icon,
+    .slide-img-box > span {
+      display: none;
+    }
+    .slide-img-box::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(255,255,255,0.95) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .placeholder-icon { font-size: 2.5rem; opacity: 0.4; }
+
+    .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #c9c7c5; cursor: pointer; transition: all .3s; }
+    .hero-dot.active { background: var(--blue); width: 24px; border-radius: 4px; }
+
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.9); border: 1px solid var(--border);
+      color: var(--blue); width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .3s; z-index: 10;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      font-weight: bold;
+    }
+    .carousel-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .hero-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 1.5rem 2rem;
+      background: linear-gradient(to top, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 68%, rgba(255,255,255,0.75) 100%);
+      border-top: 1px solid rgba(221, 219, 218, 0.85);
+      backdrop-filter: blur(3px);
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.15em; font-weight: 600;
+      color: var(--accent); text-transform: uppercase;
+    }
+
+    /* ── REALITY CARDS ── */
+    .reality-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s;
+      box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10);
+    }
+    .reality-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+    .reality-img-box {
+      height: 220px;
+      background: #F4F6F9;
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px; color: var(--muted); font-size: 0.78rem;
+      letter-spacing: 0.06em; font-family: 'Sora', sans-serif;
+      position: relative; overflow: hidden;
+    }
+    .reality-img-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+
+    /* ── FEATURE GRID ── */
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: all .3s;
+      position: relative; overflow: hidden;
+      box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10);
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .feature-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .feature-card:hover::before { opacity: 1; }
+
+    /* ── TABS ── */
+    .tab-btn {
+      font-family: 'Sora', sans-serif; font-size: 0.85rem; font-weight: 600;
+      padding: 0.6rem 1.5rem; border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--muted);
+      cursor: pointer; transition: all .3s; letter-spacing: 0.02em;
+    }
+    .tab-btn.active { background: var(--blue); border-color: var(--blue); color: white; }
+    .tab-btn:hover:not(.active) { border-color: var(--blue); color: var(--blue); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── INNER CAROUSEL ── */
+    .inner-track { display: flex; transition: transform 0.55s cubic-bezier(.77,0,.18,1); }
+    .inner-slide { min-width: 100%; }
+
+    .screenshot-box {
+      width: 100%; height: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px; color: var(--muted);
+      font-size: 0.8rem; letter-spacing: 0.05em;
+      font-family: 'Sora', sans-serif;
+      overflow: hidden; position: relative;
+    }
+    .screenshot-box img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #ffffff; border-radius: 6px; display: none; }
+
+    /* ── FOOTER ── */
+    .footer-btn {
+      font-family: 'Sora', sans-serif; font-size: 0.8rem; font-weight: 500;
+      padding: 0.55rem 1.4rem; border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--muted);
+      cursor: pointer; transition: all .3s;
+    }
+    .footer-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── DIVIDER RULE ── */
+    .rule { height: 1px; background: var(--border); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.22s; opacity: 0; }
+    .delay-3 { animation-delay: 0.34s; opacity: 0; }
+    .delay-4 { animation-delay: 0.46s; opacity: 0; }
+
+    /* ── BADGE ── */
+    .sf-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 100px; padding: 4px 14px;
+      font-size: 0.72rem; font-family: 'Sora', sans-serif;
+      letter-spacing: 0.08em; color: var(--blue);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* ── GRADIENT TEXT ── */
+    .grad-text {
+      color: var(--blue);
+    }
+
+    /* ── FULLSCREEN IFRAME ── */
+    .fullscreen-iframe {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 99999 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+<body id="top">
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav class="nav-blur sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-8">
+    <a href="#top" aria-label="Back to top" class="inline-flex items-center">
+      <!-- REPLACE: Company logo -->
+      <img src="images/handoverLogo.png" alt="Handover Package Logo" class="h-8 md:h-10 w-auto object-contain" />
+    </a>
+    <div class="hidden md:flex items-center gap-6 text-sm" style="font-family:'DM Sans',sans-serif; color:var(--muted);">
+      <a href="#pain-points" class="hover:text-blue-700 transition-colors">Pain Points</a>
+      <a href="#solution" class="hover:text-blue-700 transition-colors">Capabilities</a>
+      <a href="#footer" class="hover:text-blue-700 transition-colors">Contact Us</a>
+    </div>
+  </div>
+  <button id="nav-demo-btn" class="hidden md:inline-flex px-4 py-2 rounded-lg text-white text-xs font-semibold" style="background:var(--blue); font-family:'Sora',sans-serif;">Product Tour</button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — HERO FEATURE CAROUSEL
+════════════════════════════════════════════ -->
+<section class="relative overflow-hidden pt-16 pb-20 px-6">
+  <!-- Background glow -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full opacity-10 blur-3xl pointer-events-none"
+       style="background: radial-gradient(ellipse, var(--blue), transparent 70%);"></div>
+
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12 fade-up">
+      <span class="sf-badge">⚡ Salesforce Native</span>
+      <h1 class="mt-5 text-4xl md:text-5xl font-800 leading-tight grad-text" style="font-weight:800;">
+        The Handover Package
+      </h1>
+      <p class="mt-4 text-lg max-w-xl mx-auto" style="color:var(--muted); font-family:'DM Sans',sans-serif;">
+        A complete Salesforce solution for interior design firms — from first inquiry to final payment.
+      </p>
+    </div>
+
+    <!-- Carousel wrapper -->
+    <div class="relative" id="heroCarousel">
+      <div class="overflow-hidden rounded-2xl border" style="border-color:var(--border);">
+        <div class="hero-track" id="heroTrack">
+
+          <!-- ── SLIDE 1 Dashboard View ── -->
+          <div class="hero-slide">
+            <div class="slide-img-box">
+              <img src="images/01_DashboardView.png" alt="Calendar-Based Stage Tracking"/>
+              <span class="placeholder-icon">🖼️</span>
+              <span style="font-size:0.78rem; opacity:0.5;">Dashboard for Inquiry & Project Tracking</span>
+            </div>
+            <div class="hero-caption">
+              <span class="section-label">Benefit 01</span>
+              <h2 class="mt-2 text-2xl font-700" style="font-weight:700;">Inquiry & Project Control Dashboard</h2>
+              <p class="mt-1 text-sm max-w-md" style="color:var(--muted);">A real-time command center for inquiry aging, stage progression, and project health—so teams stay aligned and deadlines stay protected.</p>
+            </div>
+          </div>
+
+          <!-- ── SLIDE 2 Calendar View── -->
+          <div class="hero-slide">
+            <div class="slide-img-box">
+              <img src="images/02_CalendarView.png" alt="Gantt-Based Execution Tracking"/>
+              <span class="placeholder-icon">🖼️</span>
+              <span style="font-size:0.78rem; opacity:0.5;">Calendar View for Stage Tracking</span>
+            </div>
+            <div class="hero-caption">
+              <span class="section-label">Benefit 02</span>
+              <h2 class="mt-2 text-2xl font-700" style="font-weight:700;">Calendar-Based Stage Execution</h2>
+              <p class="mt-1 text-sm max-w-md" style="color:var(--muted);">Track tasks by user, inquiry, and project in a single calendar view—turning stage plans into daily execution with zero ambiguity.</p>
+            </div>
+          </div>
+
+          <!-- ── SLIDE 3 Gantt Chart View── -->
+          <div class="hero-slide">
+            <div class="slide-img-box">
+              <img src="images/03_GanttChart.png" alt="End-to-End Sales-to-Project Workflow"/>
+              <span class="placeholder-icon">🖼️</span>
+              <span style="font-size:0.78rem; opacity:0.5;">Gantt Chart View for Inquiry & Project Task Tracking</span>
+            </div>
+            <div class="hero-caption">
+              <span class="section-label">Benefit 03</span>
+              <h2 class="mt-2 text-2xl font-700" style="font-weight:700;">Gantt Roadmap for Stage Delivery</h2>
+              <p class="mt-1 text-sm max-w-md" style="color:var(--muted);">Visualize dependencies, owners, and timelines across inquiry and project stages—so delivery stays predictable and slippage is caught early.</p>
+            </div>
+          </div>
+
+          <!-- ── SLIDE 4 Quotation PDF── -->
+          <div class="hero-slide">
+            <div class="slide-img-box">
+              <img src="images/04_quotePdf.png" alt="Flexible Payment Milestones"/>
+              <span class="placeholder-icon">🖼️</span>
+              <span style="font-size:0.78rem; opacity:0.5;">Quote Preview</span>
+            </div>
+            <div class="hero-caption">
+              <span class="section-label">Benefit 04</span>
+              <h2 class="mt-2 text-2xl font-700" style="font-weight:700;">Client-Ready Quote PDFs</h2>
+              <p class="mt-1 text-sm max-w-md" style="color:var(--muted);">Generate premium, brand-consistent quotation PDFs directly from Salesforce records—ready to send, with no formatting rework.</p>
+            </div>
+          </div>
+
+          <!-- ── SLIDE 5 Payment Milestone── -->
+          <div class="hero-slide">
+            <div class="slide-img-box">
+              <img src="images/05_paymentMilestoneTracking.png" alt="Customizable Quotation PDFs"/>
+              <span class="placeholder-icon">🖼️</span>
+              <span style="font-size:0.78rem; opacity:0.5;">Payment Milestone Creation & Tracking</span>
+            </div>
+            <div class="hero-caption">
+              <span class="section-label">Benefit 05</span>
+              <h2 class="mt-2 text-2xl font-700" style="font-weight:700;">Milestone Billing Visibility</h2>
+              <p class="mt-1 text-sm max-w-md" style="color:var(--muted);">Define monthly or stage-based payment schedules and track collection status at a glance—so cash flow is managed, not chased.</p>
+            </div>
+          </div>
+
+          <!-- ── SLIDE 6 Admin Console── -->
+          <div class="hero-slide">
+            <div class="slide-img-box">
+              <img src="images/06_AdminConsoleView.png" alt="Template-Based Day-One Launch"/>
+              <span class="placeholder-icon">🖼️</span>
+              <span style="font-size:0.78rem; opacity:0.5;">Admin Console to Customize The Package</span>
+            </div>
+            <div class="hero-caption">
+              <span class="section-label">Benefit 06</span>
+              <h2 class="mt-2 text-2xl font-700" style="font-weight:700;">Admin Console for Governance</h2>
+              <p class="mt-1 text-sm max-w-md" style="color:var(--muted);">Configure quote rules, stage-driven task templates, and reminder timelines—so the system enforces standards across every inquiry and project.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Prev / Next -->
+      <button class="carousel-btn" style="left:16px;" onclick="heroMove(-1)">&#8592;</button>
+      <button class="carousel-btn" style="right:16px;" onclick="heroMove(1)">&#8594;</button>
+
+      <!-- Dots -->
+      <div class="flex items-center justify-center gap-2 mt-5" id="heroDots">
+        <span class="hero-dot active" onclick="heroGo(0)"></span>
+        <span class="hero-dot" onclick="heroGo(1)"></span>
+        <span class="hero-dot" onclick="heroGo(2)"></span>
+        <span class="hero-dot" onclick="heroGo(3)"></span>
+        <span class="hero-dot" onclick="heroGo(4)"></span>
+        <span class="hero-dot" onclick="heroGo(5)"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="rule mx-6"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — OPERATIONAL RISK ASSESSMENT
+════════════════════════════════════════════ -->
+<section id="pain-points" class="relative overflow-hidden bg-slate-900 py-24 px-6 md:py-32">
+  <div class="pointer-events-none absolute inset-0 opacity-30" style="background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(239,68,68,0.15), transparent 55%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(249,115,22,0.12), transparent 50%);"></div>
+  <div class="relative z-10 mx-auto max-w-6xl">
+    <div class="mb-14 text-center">
+      <span class="inline-block rounded-full border border-red-500/40 bg-red-950/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-400" style="font-family:'Sora',sans-serif;">Operational Risk Assessment</span>
+      <h2 class="mt-5 text-3xl font-extrabold leading-tight text-white md:text-4xl lg:text-5xl" style="font-family:'Sora',sans-serif;">
+        Execution Gaps That Compound<br class="hidden sm:inline" /> Before Leadership Sees Them.
+      </h2>
+      <p class="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-400 md:text-lg">
+        Fragmented tools and informal processes do not stay small—they surface as missed deadlines, margin leakage, and stalled revenue. Below are the operational risks firms accept when inquiry-to-cash is not governed in one system.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-red-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-red-500/15 text-red-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-red-400" style="font-family:'Sora',sans-serif;">Operational Blindspots</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">Managers lack real-time visibility into inquiry aging and project health, leading to missed deadlines and reactive crisis management.</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-orange-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-orange-400" style="font-family:'Sora',sans-serif;">Financial Data Fragmentation</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">The absence of a unified revenue dashboard makes it impossible to forecast cash flow or calculate total project profitability accurately.</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-red-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-red-500/15 text-red-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-red-400" style="font-family:'Sora',sans-serif;">Resource Misalignment</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">Without workload transparency, high-performers are burnt out while under-performers remain hidden, creating a culture of inefficiency.</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-orange-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-orange-400" style="font-family:'Sora',sans-serif;">Margin Erosion</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">Manual data entry leads to inconsistent pricing and incorrect Terms &amp; Conditions, silently killing profit margins before a project even begins.</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-orange-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-orange-400" style="font-family:'Sora',sans-serif;">Approval Bottlenecks</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">Manual, non-automated quote approvals result in unauthorized discounts or delayed responses that drive prospects to competitors.</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-red-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-red-500/15 text-red-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-red-400" style="font-family:'Sora',sans-serif;">Unstructured Revenue Recovery</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">The lack of a standardized payment roadmap (Monthly vs. Milestone) creates unpredictable billing cycles and high &apos;Days Sales Outstanding&apos; (DSO).</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-red-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-red-500/15 text-red-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-red-400" style="font-family:'Sora',sans-serif;">Passive Receivables Management</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">Without automated payment reminders, outstanding balances accumulate, and cash stays trapped in the system instead of the bank.</p>
+      </article>
+
+      <article class="rounded-xl border border-slate-700/80 border-t-4 border-t-orange-500 bg-slate-800/90 p-6 shadow-lg shadow-black/40 transition duration-300 hover:border-slate-600">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="mb-3 text-lg font-bold leading-snug text-orange-400" style="font-family:'Sora',sans-serif;">Stagnant Lead Pipelines</h3>
+        <p class="leading-relaxed text-slate-400" style="font-size:0.9em;font-family:'DM Sans',sans-serif;">Leads die in the funnel because sales teams lack a defined &apos;Playbook&apos; or stage-based actions, resulting in a 0% pro-active conversion rate.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<div class="rule mx-6"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — SOLUTION + FEATURE GRID
+════════════════════════════════════════════ -->
+<section id="solution" class="py-32 px-6 relative overflow-hidden">
+  <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[920px] h-[440px] rounded-full opacity-20 blur-3xl pointer-events-none"
+       style="background: radial-gradient(ellipse, #0070D2 0%, #4F46E5 50%, transparent 75%);"></div>
+
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="section-label">The System</span>
+      <h2 class="mt-4 text-4xl md:text-5xl font-800 leading-[1.08]" style="font-weight:800; color:#0F172A;">
+        From Chaos to Clarity:<br/>The Definitive Handover System.
+      </h2>
+      <p class="mt-5 max-w-2xl mx-auto text-lg" style="color:#64748B;">
+        Replace fragmented handoffs with one Salesforce-native operating system built to accelerate execution and protect margins.
+      </p>
+    </div>
+
+    <div id="solution-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16M4 12h16M4 19h10"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Inquiry Lifecycle Automation</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Capture leads through one Salesforce-native entry flow with no manual silos or fragmented intake.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 2v4M16 2v4M3 10h18M7 14h10M7 18h7M5 6h14a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2Z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Stage-Based Guardrails</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Dynamic checklists enforce process discipline from New inquiry through Project Kick-Off.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a2 2 0 0 1 2 2v14l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Zm2 5h8m-8 4h8"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Institutional Quote Templates</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Generate standardized, error-free quotations in seconds using pre-defined templates and controls.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4M12 3l8 4v6c0 5-3.3 8.3-8 9-4.7-.7-8-4-8-9V7l8-4Z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Senior Management Approvals</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Validation rules enforce leadership sign-off before any quote is dispatched to clients.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">One-Click Project Kick-Off</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Convert won inquiries into live projects with auto-populated records, teams, and timelines.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h12M3 18h18M17 10V4M8 20v-6"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Unified Workforce Visibility</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Switch between Gantt and Calendar views to track designer workload and daily execution instantly.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 12 17 9M12 12v6"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Visual Payment Milestones</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Circle Bar indicators reveal stage-based and monthly billing status for instant financial clarity.</p>
+      </article>
+
+      <article class="rounded-xl p-6 border border-slate-200 border-l-[5px] bg-white transition-all duration-300 hover:border-blue-500 hover:-translate-y-1">
+        <div class="w-10 h-10 rounded-lg mb-4 flex items-center justify-center bg-blue-50" style="color:#0070D2;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+        </div>
+        <h3 class="text-lg font-bold mb-2" style="font-family:'Sora',sans-serif; color:#0F172A;">Executive Analytics Suite</h3>
+        <p class="text-sm leading-6" style="font-family:'DM Sans',sans-serif; color:#64748B;">Real-time dashboards expose inquiry sources, project mix, and team performance for better decisions.</p>
+      </article>
+    </div>
+    <p class="mt-8 text-center text-sm" style="color:#64748B;">
+      Eight proven workflows, one operating layer.
+      <span class="font-semibold" style="color:#0070D2;"> Built only on capabilities already implemented.</span>
+    </p>
+  </div>
+</section>
+
+
+<div class="rule mx-6"></div>
+
+
+
+
+<div class="rule mx-6"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     LIVE DEMO IFRAME
+════════════════════════════════════════════ -->
+<section id="demo" class="py-16 px-6 relative">
+  <div class="max-w-[1600px] mx-auto w-full">
+    <div class="text-center mb-12">
+      <span class="section-label">Live Demo</span>
+      <h2 class="mt-4 text-3xl md:text-4xl font-800 leading-snug" style="font-weight:800;">Experience the Live Demo</h2>
+      <p class="mt-3 max-w-xl mx-auto mb-6" style="color:var(--muted);">Interact with the live, fully-functional prototype of the Handover Package portal.</p>
+      
+      <button id="enter-fs-btn" class="px-6 py-3 rounded-full text-white font-sora text-sm shadow-xl transition-colors items-center gap-2 mx-auto flex justify-center w-max hover:opacity-90" style="background: var(--blue);">
+        <span>Open in Full Screen</span>
+        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      </button>
+    </div>
+    
+    <div id="iframe-placeholder" class="w-full h-[800px] relative">
+      <div id="iframe-wrapper" class="w-full h-full rounded-2xl overflow-hidden border bg-white transition-all duration-500" style="border-color:rgba(0,112,210,0.3); box-shadow: 0 24px 60px rgba(0,112,210,0.18); transform-origin: center;">
+        
+        <button id="exit-fs-btn" class="hidden absolute top-4 right-4 md:top-6 md:right-8 bg-slate-900 text-white px-5 py-2.5 rounded-full font-sora text-sm z-[99999] shadow-xl hover:bg-blue-600 transition-colors items-center gap-2">
+          <span>Exit Full View</span>
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <iframe src="https://handover-community-clone.vercel.app" width="100%" height="100%" frameborder="0"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="rule mx-6"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — FOOTER
+════════════════════════════════════════════ -->
+<footer id="footer" class="py-24 px-6 relative overflow-hidden">
+  <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full opacity-15 blur-3xl pointer-events-none"
+       style="background: radial-gradient(ellipse, #0070D2 0%, #4F46E5 50%, transparent 75%);"></div>
+
+  <div class="max-w-6xl mx-auto rounded-3xl p-8 md:p-10 border border-slate-200 bg-white/70 backdrop-blur-[12px] shadow-[0_12px_40px_rgba(15,23,42,0.08)]">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10 items-start">
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="images/handoverLogo.png" alt="Handover Package Logo" class="h-9 md:h-10 w-auto object-contain" />
+          <span class="text-[11px] uppercase tracking-[0.16em] font-semibold px-3 py-1 rounded-full" style="font-family:'Sora',sans-serif; background:rgba(0,112,210,0.10); color:#0070D2;">Salesforce Native</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3" style="font-family:'Sora',sans-serif; color:#0F172A;">Built for Reliable Handover Execution</h3>
+        <p class="text-base" style="color:#64748B;">
+          The Handover Package gives interior design teams one clear operating layer for inquiry control, delivery tracking, and financial visibility.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2 grid md:grid-cols-2 gap-5">
+        <div class="rounded-2xl p-5 border border-slate-200 bg-white/80 transition duration-500 ease-out hover:-translate-y-1 hover:border-blue-300">
+          <p class="text-xs uppercase tracking-[0.16em] mb-2" style="font-family:'Sora',sans-serif; color:#64748B;">Company</p>
+          <a href="https://www.cloudcertitude.com/#what-we-do" target="_blank" class="inline-flex items-center gap-3 group mb-2">
+            <img src="images/cloudCertitudeLogo.png" alt="Cloud Certitude Logo" class="h-9 w-auto object-contain rounded-md border border-slate-100 p-1 bg-white" />
+            <span class="text-lg font-semibold transition-colors group-hover:text-blue-700" style="font-family:'Sora',sans-serif; color:#0F172A;">Cloud Certitude Pvt. Ltd.</span>
+          </a>
+          <p class="text-sm" style="color:#64748B;">Salesforce consulting and product engineering summit partner helping teams move from fragmented processes to scalable execution.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 border border-slate-200 bg-white/80 transition duration-500 ease-out hover:-translate-y-1 hover:border-blue-300">
+          <p class="text-xs uppercase tracking-[0.16em] mb-2" style="font-family:'Sora',sans-serif; color:#64748B;">Contact</p>
+          <div class="space-y-2 text-sm" style="color:#64748B;">
+            <a href="mailto:info@cloudcertitude.com" class="inline-flex items-center gap-2 hover:text-blue-700 transition-colors">
+              <span style="color:#0070D2;">✉</span> info@cloudcertitude.com
+            </a>
+            <a href="https://www.cloudcertitude.com/#what-we-do" target="_blank" class="inline-flex items-center gap-2 hover:text-blue-700 transition-colors">
+              <span style="color:#0070D2;">🌐</span> www.cloudcertitude.com
+            </a>
+            <span class="inline-flex items-center gap-2" style="color:#0F172A; font-weight:600;">
+              <span style="color:#0070D2;">☎</span> +91 8130970706
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 rounded-2xl p-5 border border-slate-200 bg-white/80 transition duration-500 ease-out hover:-translate-y-1 hover:border-blue-300">
+          <p class="text-xs uppercase tracking-[0.16em] mb-2" style="font-family:'Sora',sans-serif; color:#64748B;">Office</p>
+          <p class="text-sm leading-relaxed" style="color:#64748B;">
+            DG-B-1704 & 05, 17th Floor, Emaar Digital Green, Golf Course Extension Road, Sector-61, Gurugram - 122011, Haryana (India)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule mt-10 mb-5 opacity-60"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-xs" style="color:#64748B;">
+      <p>© 2026 Cloud Certitude. All rights reserved. This is a confidential product demonstration.</p>
+      <p>Powered by <a href="https://www.cloudcertitude.com/#what-we-do" target="_blank" class="font-semibold hover:underline" style="color:#0070D2; font-family:'Sora',sans-serif;">Cloud Certitude</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  /* ── HERO CAROUSEL (SEAMLESS LOOP) ── */
+  const heroTrack = document.getElementById('heroTrack');
+  const heroDots = document.querySelectorAll('#heroDots .hero-dot');
+  const heroOriginalSlides = Array.from(heroTrack.children);
+  const heroTotal = heroOriginalSlides.length;
+  const heroCarousel = document.getElementById('heroCarousel');
+  const HERO_DELAY_MS = 5500;
+  let heroIdx = 1;
+  let heroTimer = null;
+  let heroPaused = false;
+
+  // Clone last and first slide for infinite-loop illusion.
+  const heroFirstClone = heroOriginalSlides[0].cloneNode(true);
+  const heroLastClone = heroOriginalSlides[heroTotal - 1].cloneNode(true);
+  heroTrack.insertBefore(heroLastClone, heroOriginalSlides[0]);
+  heroTrack.appendChild(heroFirstClone);
+
+  function heroSetTransition(enabled) {
+    heroTrack.style.transition = enabled ? 'transform 0.7s cubic-bezier(.77,0,.18,1)' : 'none';
+  }
+
+  function heroUpdateDots() {
+    const activeDot = (heroIdx - 1 + heroTotal) % heroTotal;
+    heroDots.forEach((d, i) => d.classList.toggle('active', i === activeDot));
+  }
+
+  function heroRender() {
+    heroTrack.style.transform = `translateX(-${heroIdx * 100}%)`;
+    heroUpdateDots();
+  }
+
+  function heroMove(dir) {
+    heroSetTransition(true);
+    heroIdx += dir;
+    heroRender();
+    scheduleHeroAdvance();
+  }
+
+  // Dot clicks always move forward through the loop for a premium, continuous feel.
+  function heroGo(i) {
+    const current = (heroIdx - 1 + heroTotal) % heroTotal;
+    const forwardSteps = (i - current + heroTotal) % heroTotal;
+    if (forwardSteps === 0) return;
+    heroSetTransition(true);
+    heroIdx += forwardSteps;
+    heroRender();
+    scheduleHeroAdvance();
+  }
+
+  heroTrack.addEventListener('transitionend', () => {
+    if (heroIdx === heroTotal + 1) {
+      heroSetTransition(false);
+      heroIdx = 1;
+      heroRender();
+    } else if (heroIdx === 0) {
+      heroSetTransition(false);
+      heroIdx = heroTotal;
+      heroRender();
+    }
+
+    // Always restart with a full delay after each transition completes.
+    scheduleHeroAdvance();
+  });
+
+  // Initial position (first real slide).
+  heroSetTransition(false);
+  heroRender();
+
+  function clearHeroTimer() {
+    if (heroTimer) {
+      clearTimeout(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  // Auto-advance hero with resettable full delay.
+  function scheduleHeroAdvance() {
+    clearHeroTimer();
+    if (heroPaused) return;
+    heroTimer = setTimeout(() => heroMove(1), HERO_DELAY_MS);
+  }
+
+  function startHeroAuto() {
+    scheduleHeroAdvance();
+  }
+  startHeroAuto();
+
+  // Pause carousel while user is reading/hovering.
+  if (heroCarousel) {
+    heroCarousel.addEventListener('mouseenter', () => {
+      heroPaused = true;
+      clearHeroTimer();
+    });
+    heroCarousel.addEventListener('mouseleave', () => {
+      heroPaused = false;
+      scheduleHeroAdvance();
+    });
+  }
+
+
+  /* ── TABS ── */
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+
+  /* ── INNER CAROUSELS ── */
+  const innerState = {
+    inq:  { idx: 0, total: 3 },
+    proj: { idx: 0, total: 3 },
+    rpt:  { idx: 0, total: 2 },
+  };
+
+  function innerMove(key, dir) {
+    const s = innerState[key];
+    s.idx = (s.idx + dir + s.total) % s.total;
+    innerRender(key);
+  }
+  function innerGo(key, i) {
+    innerState[key].idx = i;
+    innerRender(key);
+  }
+  function innerRender(key) {
+    const { idx } = innerState[key];
+    const trackId = { inq: 'inqTrack', proj: 'projTrack', rpt: 'rptTrack' }[key];
+    const dotsId  = { inq: 'inqDots',  proj: 'projDots',  rpt: 'rptDots'  }[key];
+    document.getElementById(trackId).style.transform = `translateX(-${idx * 100}%)`;
+    document.querySelectorAll(`#${dotsId} .hero-dot`).forEach((d, i) =>
+      d.classList.toggle('active', i === idx));
+  }
+
+  /* ── AUTO FULLSCREEN IFRAME ── */
+  const placeholderFS = document.getElementById('iframe-placeholder');
+  const wrapperFS = document.getElementById('iframe-wrapper');
+  const exitBtnFS = document.getElementById('exit-fs-btn');
+  const enterBtnFS = document.getElementById('enter-fs-btn');
+  const navDemoBtnFS = document.getElementById('nav-demo-btn');
+  let isFullscreenFS = false;
+  let lastScrollYFS = 0;
+  let blockReentryFS = false;
+
+  const fsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // Unblock re-entry when placeholder is mostly out of view
+      if (entry.intersectionRatio < 0.1) {
+        blockReentryFS = false;
+      }
+
+      // Trigger fullscreen when 50%+ is in view
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !isFullscreenFS && !blockReentryFS) {
+        setTimeout(() => {
+          const rect = placeholderFS.getBoundingClientRect();
+          const visibleRatio = (Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)) / rect.height;
+          if (visibleRatio >= 0.4 && !isFullscreenFS && !blockReentryFS) {
+             enterFullscreen();
+          }
+        }, 150);
+      }
+    });
+  }, { threshold: [0.1, 0.5] });
+
+  if (placeholderFS) {
+    fsObserver.observe(placeholderFS);
+  }
+
+  if (exitBtnFS) {
+    exitBtnFS.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeCustomFullscreen();
+    });
+  }
+
+  if (enterBtnFS) {
+    enterBtnFS.addEventListener('click', (e) => {
+      e.preventDefault();
+      enterFullscreen();
+    });
+  }
+
+  if (navDemoBtnFS) {
+    navDemoBtnFS.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Optionally scroll to the demo section block underneath before going full screen
+      document.getElementById('demo').scrollIntoView();
+      enterFullscreen();
+    });
+  }
+
+  function enterFullscreen() {
+    isFullscreenFS = true;
+    lastScrollYFS = window.scrollY;
+    
+    wrapperFS.classList.add('fullscreen-iframe');
+    exitBtnFS.classList.remove('hidden');
+    exitBtnFS.classList.add('flex');
+    
+    // Hide header and footer
+    const mainNavFS = document.querySelector('nav');
+    const mainFooterFS = document.getElementById('footer');
+    if (mainNavFS) mainNavFS.style.visibility = 'hidden';
+    if (mainFooterFS) mainFooterFS.style.visibility = 'hidden';
+    
+    wrapperFS.dataset.readyToExit = 'false';
+    setTimeout(() => { wrapperFS.dataset.readyToExit = 'true'; }, 800);
+  }
+
+  function closeCustomFullscreen() {
+    if (!isFullscreenFS) return;
+    isFullscreenFS = false;
+    blockReentryFS = true;
+    
+    wrapperFS.classList.remove('fullscreen-iframe');
+    exitBtnFS.classList.remove('flex');
+    exitBtnFS.classList.add('hidden');
+
+    // Restore header and footer
+    const mainNavFS = document.querySelector('nav');
+    const mainFooterFS = document.getElementById('footer');
+    if (mainNavFS) mainNavFS.style.visibility = '';
+    if (mainFooterFS) mainFooterFS.style.visibility = '';
+  }
+
+  // Detect scroll intent to exit fullscreen
+  window.addEventListener('scroll', () => {
+    if (isFullscreenFS && wrapperFS.dataset.readyToExit === 'true') {
+      let diff = Math.abs(window.scrollY - lastScrollYFS);
+      if (diff > 100) {
+        closeCustomFullscreen();
+      }
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
